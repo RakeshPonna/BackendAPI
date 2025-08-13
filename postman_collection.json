@@ -1,0 +1,618 @@
+{
+	"info": {
+		"_postman_id": "1d68fc8b-c337-4173-b66b-5b1971c01a05",
+		"name": "Demo API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "19598738"
+	},
+	"item": [
+		{
+			"name": "Register",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let data = pm.response.json();",
+							"if (data.token) {",
+							"    pm.collectionVariables.set(\"accessToken\", data.token);",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"name\":\"Admin\",\"email\":\"admin1@example.com\",\"password\":\"secret123\",\"role\":\"admin\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:4000/api/auth/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"auth",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let data = pm.response.json();",
+							"console.log('data.token',data.accessToken)",
+							"if (data.accessToken) {",
+							"    pm.collectionVariables.set(\"accessToken\", data.accessToken);",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"email\":\"admin1@example.com\",\"password\":\"secret123\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:4000/api/auth/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"auth",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Me",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{accessToken}}"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:4000/api/auth/me",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"auth",
+						"me"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Refresh Token",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let data = pm.response.json();",
+							"console.info('accessToken ',data)",
+							"if (data.accessToken) {",
+							"    pm.collectionVariables.set(\"accessToken\", data.accessToken);",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:4000/api/auth/refresh",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"auth",
+						"refresh"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Agent",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{accessToken}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"user\": \"689a03ca6c405b1f8b7be7f3\",\n  \"name\": \"Agent One\",\n  \"phone\": \"9999999988\",\n  \"address\": \"Hyderabad\",\n  \"avatarUrl\": \"https://example.com/avatar.jpg\",\n  \"role\": \"agent\",\n  \"email\": \"agent.three@example.com\",\n  \"isAdmin\": false,\n  \"isActive\": true,\n  \"location\": {\n    \"latitude\": 17.385044,\n    \"longitude\": 78.486671,\n    \"address\": \"Hyderabad, Telangana, India\"\n  },\n  \"identityPhotos\": {\n    \"front\": \"https://example.com/photos/front.jpg\",\n    \"back\": \"https://example.com/photos/back.jpg\"\n  },\n  \"agentId\": \"AGENT12345\",\n  \"aadharNumber\": \"1234-5678-9012\",\n  \"password\": \"SuperSecretPassword123\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:4000/api/agents",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"agents"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Agents",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{accessToken}}"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:4000/api/agents",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"agents"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get cusotmers",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{accessToken}}"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:4000/api/customers",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"customers"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get technician",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{accessToken}}"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:4000/api/technicians",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"technicians"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Upload Image",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{accessToken}}"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "image",
+							"value": "",
+							"type": "file"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:4000/api/upload",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"upload"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "create customers",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{accessToken}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"user\": \"64a1b2c3d4e5f6a7b8c9d0e1\",\n    \"id\": \"CUST123456\",\n    \"role\": \"customer\",\n    \"name\": \"Customer One\",\n    \"email\": \"customer.two@example.com\",\n    \"phone\": \"8888888889\",\n    \"aadharNumber\": \"1234-5678-9012\",\n    \"district\": \"Hyderabad\",\n    \"mandal\": \"MandalName\",\n    \"village\": \"VillageName\",\n    \"pincode\": \"500001\",\n    \"boreDepth\": \"200ft\",\n    \"price\": 25000,\n    \"motorAge\": \"2 years\",\n    \"agentId\": \"AGENT12345\",\n    \"agentIdRef\": \"64a1b2c3d4e5f6a7b8c9d0e2\",\n    \"motorType\": \"Submersible\",\n    \"motorPower\": \"1 HP\",\n    \"boreUsage\": \"Farmer\",\n    \"motorInstallationYear\": \"2022\",\n    \"location\": {\n        \"latitude\": 17.385044,\n        \"longitude\": 78.486671,\n        \"address\": \"Hyderabad, Telangana, India\"\n    },\n    \"certificate\": \"https://example.com/certificate.pdf\",\n    \"customerId\": \"CUSTID001\",\n    \"paymentId\": \"PAYID001\",\n    \"paymentIdRef\": \"64a1b2c3d4e5f6a7b8c9d0e3\",\n    \"motorPhotos\": [\n        \"https://example.com/photo1.jpg\",\n        \"https://example.com/photo2.jpg\"\n    ],\n    \"timeStamp\": 1723372800,\n    \"isActive\": true,\n    \"registrationNumber\": \"REG123456\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:4000/api/customers",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"customers"
+					]
+				},
+				"description": "Generated from cURL:   curl -X POST http://localhost:4000/api/customers \\\n  -H \"Authorization: Bearer $aceesstoken\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"user\": \"64a1b2c3d4e5f6a7b8c9d0e1\",\n    \"name\": \"Customer One\",\n    \"phone\": \"9999999999\",\n    \"address\": \"Hyderabad\"\n  }'"
+			},
+			"response": []
+		},
+		{
+			"name": "create technicians",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{accessToken}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"user\": \"64a1b2c3d4e5f6a7b8c9d0e1\",\n  \"id\": \"TECH123456\",\n  \"role\": \"technician\",\n  \"name\": \"Technician One\",\n  \"email\": \"tech.one@example.com\",\n  \"phone\": \"7777777773\",\n  \"experience\": 5,\n  \"district\": \"Hyderabad\",\n  \"mandal\": \"MandalName\",\n  \"village\": \"VillageName\",\n  \"pincode\": \"500001\",\n  \"shopDetails\": {\n    \"name\": \"Tech Shop\",\n    \"address\": \"123 Main St, Hyderabad\"\n  },\n  \"bankDetails\": {\n    \"accountNumber\": \"1234567890\",\n    \"ifscCode\": \"SBIN0001234\",\n    \"bankName\": \"State Bank of India\"\n  },\n  \"aadharNumber\": \"1234-5678-9012\",\n  \"panNumber\": \"ABCDE1234F\",\n  \"agentId\": \"AGENT12345\",\n  \"agentIdRef\": \"64a1b2c3d4e5f6a7b8c9d0e2\",\n  \"approved\": true,\n  \"isActive\": true,\n  \"skills\": [\"AC\", \"Fridge\"],\n  \"avatarUrl\": \"https://example.com/avatar.jpg\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:4000/api/technicians",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"technicians"
+					]
+				},
+				"description": "Generated from cURL: curl -X POST http://localhost:4000/api/technicians \\\n  -H \"Authorization: Bearer {{accessToken}}\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"user\": \"64a1b2c3d4e5f6a7b8c9d0e1\",\n    \"name\": \"Tech One\",\n    \"phone\": \"7777777777\",\n    \"address\": \"Chennai\",\n    \"skills\": [\"AC\", \"Fridge\"]\n  }"
+			},
+			"response": []
+		},
+		{
+			"name": "upload",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{accessToken}}"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "image",
+							"type": "file",
+							"src": "/Users/rakeshponna/Downloads/Screenshot 2025-08-08 at 4.06.08 PM.png"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:4000/api/upload",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"upload"
+					]
+				},
+				"description": "Generated from cURL: curl -sS -X POST http://localhost:4000/api/upload \\\n  -H \"Authorization: Bearer $TOKEN\" \\\n  -F \"image=@/absolute/path/to/image.jpg\" | tee upload.json"
+			},
+			"response": []
+		},
+		{
+			"name": "upload motor-photos",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{accessToken}}"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "images",
+							"type": "file",
+							"src": "/Users/rakeshponna/Downloads/Screenshot_.png"
+						},
+						{
+							"key": "images",
+							"type": "file",
+							"src": "/Users/rakeshponna/Downloads/Welcome Msg Wrap.png"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:4000/api/customers/689a2117f1e60b6c7c0799c0/motor-photos",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"customers",
+						"689a2117f1e60b6c7c0799c0",
+						"motor-photos"
+					]
+				},
+				"description": "Generated from cURL: curl -sS -X POST http://localhost:4000/api/customers/<customerId>/motor-photos \\\n  -H \"Authorization: Bearer <TOKEN>\" \\\n  -F \"images=@/absolute/path/photo1.jpg\" \\\n  -F \"images=@/absolute/path/photo2.jpg\""
+			},
+			"response": []
+		},
+		{
+			"name": "uploads",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{accessToken}}"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "image",
+							"type": "file",
+							"src": "/Users/rakeshponna/Downloads/Screenshot_.png"
+						},
+						{
+							"key": "ref_id",
+							"value": "64f1b2c3d4e5f6a7b8c9d0e1",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:4000/api/images/upload/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"images",
+						"upload",
+						""
+					]
+				},
+				"description": "Generated from cURL: curl -sS -X POST http://localhost:4000/api/customers/<customerId>/motor-photos \\\n  -H \"Authorization: Bearer <TOKEN>\" \\\n  -F \"images=@/absolute/path/photo1.jpg\" \\\n  -F \"images=@/absolute/path/photo2.jpg\""
+			},
+			"response": []
+		},
+		{
+			"name": "delete motor-photos",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{accessToken}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"urls\": [\n   \"/uploads/Screenshot__1754932917424.png\",\n     \"/uploads/Welcome_Msg_Wrap_1754932917431.png\"\n  ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:4000/api/customers/689a2117f1e60b6c7c0799c0/motor-photos",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"customers",
+						"689a2117f1e60b6c7c0799c0",
+						"motor-photos"
+					]
+				},
+				"description": "Generated from cURL: curl -sS -X DELETE http://localhost:4000/api/customers/<customerId>/motor-photos \\\n  -H \"Authorization: Bearer <TOKEN>\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\":\"/uploads/<fileName>.jpg\"}'"
+			},
+			"response": []
+		},
+		{
+			"name": "bulkupload",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{accessToken}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "ref_id",
+							"value": "54321",
+							"type": "text"
+						},
+						{
+							"key": "images",
+							"type": "file",
+							"src": "/Users/rakeshponna/Downloads/Screenshot_.png"
+						},
+						{
+							"key": "images",
+							"type": "file",
+							"src": "/Users/rakeshponna/Downloads/2025-08-08 15-59-33 High Res Screenshot.png"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:4000/api/images/bulkupload",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"images",
+						"bulkupload"
+					]
+				},
+				"description": "Generated from cURL: curl -F \"ref_id=12345\" \\\n     -F \"images=@/path/to/image1.jpg\" \\\n     -F \"images=@/path/to/image2.jpg\" \\\n     http://localhost:3000/upload"
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "accessToken",
+			"value": "",
+			"type": "default"
+		}
+	]
+}
